@@ -1,3 +1,4 @@
 #!/bin/sh
-
-sh -c "cd /home/app/resume && make pdf"
+# Execute any command passed as arguments to the container.
+# This allows overriding the default 'make pdf' for flexible use.
+exec "$@"
