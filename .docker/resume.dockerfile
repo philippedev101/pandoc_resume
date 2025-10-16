@@ -1,7 +1,8 @@
 FROM pandoc/latex:2.9
 
-RUN apk add make texlive
+RUN apk add --no-cache make
 
-ENV TEXMF /usr/share/texmf-dist
+# This is the only required change: install the ConTeXt toolchain.
+RUN tlmgr update --self && tlmgr install scheme-context
 
 COPY actions/entrypoint.sh /entrypoint.sh
